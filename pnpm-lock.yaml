@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@astrojs/sitemap':
-        specifier: ^3.0.0
+        specifier: ^3.7.6
         version: 3.7.6
       '@fontsource-variable/fraunces':
-        specifier: '*'
+        specifier: ^5.3.0
         version: 5.3.0
       '@fontsource-variable/inter':
-        specifier: '*'
+        specifier: ^5.3.0
         version: 5.3.0
       astro:
         specifier: ^7.4.14
