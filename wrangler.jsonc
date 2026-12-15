@@ -1,0 +1,12 @@
+{
+	// Bu site tamamen statik. Bilerek `main` veya bir Astro adapter'ı yok;
+	// Cloudflare yalnızca `dist/` klasörünü static assets olarak yayınlar.
+	// Wrangler config'i bulunduğu için Cloudflare'ın otomatik yapılandırması
+	// (ve @astrojs/cloudflare adapter'ı) devreye girmez.
+	"name": "merve-page",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}

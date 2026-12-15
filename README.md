@@ -123,10 +123,15 @@ istediğinizde:
 2. İlgili veri dosyasına `image: '/images/london.jpg'` alanı ekleyin.
 3. Sayfada `<Art kind={...} />` yerine `<img src={...} alt={...} />` kullanın.
 
-## Cloudflare Pages'e yayına alma
+## Cloudflare'e yayına alma
 
 Site tamamen statik: sunucu, adapter veya veritabanı gerekmez. Astro yalnızca
 `dist/` üretir, Cloudflare de onu CDN'den servis eder.
+
+> Depo kökündeki `wrangler.jsonc` siteyi Cloudflare Workers static assets olarak
+> tanımlar. Bu dosya sayesinde Cloudflare'ın otomatik yapılandırması devreye
+> girmez ve `@astrojs/cloudflare` adapter'ı eklenmez. Adapter'a ihtiyaç yoktur;
+> eklemeyin.
 
 ### Yol A — Git ile (önerilen)
 
@@ -143,22 +148,24 @@ Cloudflare binayı kendi sunucusunda yapar; yerel Node sürümüyle uğraşmazs�
    git push -u origin main
    ```
 
-2. Cloudflare panelinde **Workers & Pages → Create → Pages → Connect to Git**.
-3. Depoyu seç ve derleme ayarlarını gir:
+2. Cloudflare panelinde **Workers & Pages → Create application → GitHub/GitLab**
+   seçip depoyu bağla.
+3. Derleme ayarlarını gir:
 
    | Alan | Değer |
    | --- | --- |
-   | Framework preset | Astro |
    | Build command | `pnpm build` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` |
    | Node sürümü (env) | `NODE_VERSION = 22.23.4` |
 
-   Astro 7, Node **22.23.4+** istiyor; `NODE_VERSION` bunu garanti eder.
+   Astro 7, Node **22.23.4+** istiyor; `NODE_VERSION` bunu garanti eder. Worker
+   adı, static assets klasörü ve 404 davranışı `wrangler.jsonc` dosyasından
+   gelir; framework preset seçmeye gerek yoktur.
 
-4. **Deploy**. İlk build ~1 dakika sürer, site `https://<proje>.pages.dev`
-   adresinde açılır.
-5. **Custom Domains** sekmesinden kendi alan adını bağla (DNS Cloudflare'de
-   değilse CNAME kaydı gerekir).
+4. **Save and Deploy**. İlk build ~1 dakika sürer, site
+   `https://merve-page.<hesap>.workers.dev` adresinde açılır.
+5. Worker'ın **Settings → Domains & Routes** bölümünden kendi alan adını bağla
+   (DNS Cloudflare'de değilse CNAME kaydı gerekir).
 
 `main` dalına her push otomatik yeni sürüm yayınlar; diğer dallar preview
 URL'i üretir.
@@ -169,7 +176,14 @@ Build'i yerelde alıp yüklemek için:
 
 ```bash
 ./scripts/dev.sh build
-pnpm dlx wrangler pages deploy dist --project-name merve-portfolio
+pnpm dlx wrangler deploy
+```
+
+Worker adı `wrangler.jsonc` içindeki `name` alanından (`merve-page`) gelir.
+Worker'ı yerelde önizlemek için:
+
+```bash
+pnpm dlx wrangler dev
 ```
 
 İlk çalıştırmada tarayıcıdan Cloudflare hesabına giriş istenir. CI ortamında
@@ -181,12 +195,13 @@ pnpm dlx wrangler pages deploy dist --project-name merve-portfolio
 ### Yayından önce
 
 - `astro.config.mjs` içindeki `site` değerini gerçek adresle değiştir
-  (`https://merve.dev` ya da `https://<proje>.pages.dev`). Canonical URL'ler ve
-  sitemap bu değeri kullanıyor.
+  (`https://merve.dev` ya da `https://merve-page.<hesap>.workers.dev`). Canonical
+  URL'ler ve sitemap bu değeri kullanıyor.
 - `public/_headers` dosyası güvenlik başlıklarını ve `/_astro/*` için uzun
   önbelleği ayarlar; Cloudflare bunu otomatik okur.
-- 404 sayfası `dist/404.html` olarak üretiliyor; Cloudflare Pages bunu
-  bulunamayan yollarda kendisi servis eder.
+- 404 sayfası `dist/404.html` olarak üretiliyor; `wrangler.jsonc` içindeki
+  `not_found_handling` ayarı sayesinde Cloudflare bunu bulunamayan yollarda
+  servis eder.
 - `robots.txt` ve `sitemap-index.xml` build sırasında üretilir.
 
 ## Diğer hosting seçenekleri
