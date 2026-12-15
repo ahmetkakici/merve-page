@@ -2,19 +2,18 @@
  * Site-wide settings.
  *
  * TODO before publishing:
- *  - Replace `url` with the real domain (used for canonical URLs + sitemap).
  *  - Keep the contact channels in `socials` in sync with the Contact page.
  */
 
 export const site = {
-  name: 'merve.page',
+  name: 'merveburada.com',
   /** Shown in the footer and in metadata. Add a surname if you want one. */
   fullName: 'Merve',
   role: 'Software Engineer',
-  title: 'Merve, Software Engineer — merve.page',
+  title: 'Merve, Software Engineer — merveburada.com',
   description:
     "Software engineer based in Ankara, building reliable backend systems and thinking about the future of AI. Outside of code: travel, design, flowers, food and books.",
-  url: 'https://merve.page',
+  url: 'https://merveburada.com',
   locale: 'en',
   location: 'Ankara, Türkiye',
   themeColor: '#efefee',

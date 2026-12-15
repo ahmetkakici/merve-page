@@ -1,4 +1,4 @@
-# merve.page — Kişisel Site
+# merveburada.com — Kişisel Site
 
 `personal_portfolio_plan_updated.md` planının Astro ile hazırlanmış hâli. Statik
 çıktı üretir, JavaScript framework'ü yoktur: sadece Astro + el yazımı CSS.
@@ -85,7 +85,7 @@ public/            # favicon, og.png, statik dosyalar
 | Ne değişecek | Dosya |
 | --- | --- |
 | Email, LinkedIn adresleri | `src/data/site.ts` → `socials` |
-| Site adresi (canonical + sitemap) | `astro.config.mjs` → `site` (`https://merve.page`) |
+| Site adresi (canonical + sitemap) | `astro.config.mjs` → `site` (`https://merveburada.com`) |
 | Ana sayfa metinleri | `src/data/home.ts` |
 | Zaman çizelgesi ve yetenekler | `src/data/about.ts` |
 | Favoriler | `src/data/favorites.ts` |
@@ -194,9 +194,8 @@ pnpm dlx wrangler dev
 
 ### Yayından önce
 
-- `astro.config.mjs` içindeki `site` değerini gerçek adresle değiştir
-  (`https://merve.dev` ya da `https://merve-page.<hesap>.workers.dev`). Canonical
-  URL'ler ve sitemap bu değeri kullanıyor.
+- `astro.config.mjs` içindeki `site` değeri `https://merveburada.com` olarak
+  ayarlıdır. Canonical URL'ler ve sitemap bu değeri kullanıyor.
 - `public/_headers` dosyası güvenlik başlıklarını ve `/_astro/*` için uzun
   önbelleği ayarlar; Cloudflare bunu otomatik okur.
 - 404 sayfası `dist/404.html` olarak üretiliyor; `wrangler.jsonc` içindeki
